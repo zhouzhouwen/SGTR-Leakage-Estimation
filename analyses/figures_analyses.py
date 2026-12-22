@@ -64,7 +64,7 @@ def fig09():
         b.text(hi + 35, y, name, va="center", ha="left", fontsize=9, color=DARK)
     ts = cx["crossover_t_star_s"]
     b.plot([ts, ts], [0.08, 900], color=GREY, lw=0.9, ls=SWITCH, zorder=1)
-    b.text(ts + 40, 0.13, f"LSTM below RF\nfrom {ts} s", fontsize=9, color=DARK, va="bottom")
+    b.text(ts + 40, 0.13, f"crossover\nat {ts} s", fontsize=9, color=DARK, va="bottom")
     panel(b, "b", "Complete transient", dx=-0.52)
     # c: mean absolute error around the relief-valve opening
     rel = z["relief_s"].astype(int)
@@ -94,9 +94,10 @@ def fig09():
         assert lim[0] > 0 and tr[m].max() < lim[1], tr[m].max()
         d.scatter(tr[m], tr["handover"], s=12, marker=MARK[m], color=COLORS[m], alpha=0.65, lw=0, zorder=3)
     better = {m: int((tr["handover"] < tr[m]).sum()) for m in ("lstm", "random_forest")}
-    d.set(xlim=(0, 680), ylim=(-45, 400), xlabel="LSTM or RF trajectory MAE (kg)", ylabel="Handover trajectory MAE (kg)")
+    d.set(xlim=(0, 680), ylim=(-62, 540), xlabel="LSTM or RF trajectory MAE (kg)", ylabel="Handover trajectory MAE (kg)")
     d.set_xticks(range(0, 601, 150))
-    d.set_yticks(range(0, 401, 100))
+    assert tr["handover"].max() < 540
+    d.set_yticks(range(0, 501, 100))
     d.text(0.985, 0.03, f"Lower than LSTM in {better['lstm']} of 150 cases\nLower than RF in {better['random_forest']} of 150 cases", transform=d.transAxes,
            ha="right", va="bottom", fontsize=9, color=DARK)
     d.annotate("equal MAE", (372, 372), xytext=(420, 372), fontsize=9, color=GREY, va="center")
