@@ -1,0 +1,66 @@
+{
+  "lstm": {
+    "candidate_index": 0,
+    "candidate": {
+      "hidden_size": 64,
+      "num_layers": 2,
+      "dropout": 0.0,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0
+    },
+    "final_epoch": 294,
+    "fold_candidate_best_epochs": [
+      299,
+      299,
+      166,
+      284,
+      294
+    ],
+    "selection_rule": "lowest five-fold mean inner-validation case-macro trajectory MAE; final absolute error then index as ties"
+  },
+  "tcn": {
+    "candidate_index": 2,
+    "candidate": {
+      "channels": 64,
+      "kernel_size": 3,
+      "dropout": 0.2,
+      "learning_rate": 0.0002,
+      "weight_decay": 0.001
+    },
+    "final_epoch": 279,
+    "fold_candidate_best_epochs": [
+      279,
+      285,
+      300,
+      115,
+      176
+    ],
+    "selection_rule": "lowest five-fold mean inner-validation case-macro trajectory MAE; final absolute error then index as ties"
+  },
+  "knn": {
+    "candidate_index": 11,
+    "candidate": {
+      "n_neighbors": 7,
+      "weights": "distance",
+      "metric": "manhattan"
+    },
+    "selection_rule": "lowest five-fold mean inner-validation metrics"
+  },
+  "random_forest": {
+    "candidate_index": 1,
+    "candidate": {
+      "n_estimators": 200,
+      "max_depth": 12,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "max_samples": 0.8
+    },
+    "stability_seeds": [
+      42,
+      43,
+      44
+    ],
+    "random_forest_config_digest": "50054202fa9092d0e0674983b985dfcb8119e61536b5cd78493893815bb2ee9a",
+    "selection_rule": "lowest five-fold mean inner-validation metrics"
+  }
+}

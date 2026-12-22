@@ -1,0 +1,149 @@
+{
+  "format_version": 1,
+  "project": {
+    "name": "causal_sgtr_cumulative_leakage",
+    "seed": 42,
+    "final_test_cases": [
+      "grape-sgtr-i_025075_b",
+      "grape-sgtr-o_045065_e",
+      "grape-sgtr-t_035075_e"
+    ]
+  },
+  "dataset": {
+    "spds_definition": "spds.plt",
+    "file_pattern": "*.spds.prn",
+    "expected_development_cases": 150,
+    "expected_final_cases": 3,
+    "expected_rows_per_case": 2001,
+    "max_time_s": 2000,
+    "raw_time_step_s": 1,
+    "sequence_length": 34,
+    "sample_period_s": 60,
+    "n_phases": 60,
+    "input_features": [
+      "nuetron flux(%)",
+      "reactor trip",
+      "si signal",
+      "t-cold(a)",
+      "t-hot(a)",
+      "t-avg(a)",
+      "t-avg(b)",
+      "t-hot(b)",
+      "t-cold(b)",
+      "P-RCS(b)",
+      "PRV open",
+      "P-prz",
+      "L-prz",
+      "charging(a)",
+      "charging(b)",
+      "letdown flow",
+      "a-SI",
+      "b-SI",
+      "P-sg(a)",
+      "P-sg(b)",
+      "L-sg(a)",
+      "L-sg(b)",
+      "a-MSIV",
+      "b-MSIV",
+      "a-MSRV",
+      "b-MSRV",
+      "a-MFW",
+      "a-MDAFW",
+      "a-TDAFW",
+      "a-MS flow",
+      "b-MFW",
+      "b-MDAFW",
+      "b-TDAFW",
+      "b-MS flow"
+    ],
+    "break_flow_features": [
+      "break flow inlet",
+      "break flow outlet",
+      "break flow  top"
+    ],
+    "feature_transforms": {},
+    "break_flow_convention": "componentwise_positive_gross_outflow",
+    "integration_rule": "right_rectangle_1s"
+  },
+  "split": {
+    "n_folds": 5,
+    "inner_validation_offset": 1,
+    "fold_formula": "(iso_index + relief_index + location_index + state_index) mod 5"
+  },
+  "training": {
+    "batch_size": 1024,
+    "max_epochs": 300,
+    "patience": 15,
+    "gradient_clip_norm": 1.0,
+    "selection_seed": 42,
+    "stability_seeds": [42, 43, 44],
+    "num_workers": 0
+  },
+  "models": {
+    "lstm": {
+      "candidates": [
+        {"hidden_size": 64, "num_layers": 2, "dropout": 0.0, "learning_rate": 0.001, "weight_decay": 0.0},
+        {"hidden_size": 64, "num_layers": 3, "dropout": 0.1, "learning_rate": 0.0005, "weight_decay": 0.0001},
+        {"hidden_size": 64, "num_layers": 4, "dropout": 0.2, "learning_rate": 0.0002, "weight_decay": 0.001},
+        {"hidden_size": 128, "num_layers": 2, "dropout": 0.1, "learning_rate": 0.001, "weight_decay": 0.0001},
+        {"hidden_size": 128, "num_layers": 3, "dropout": 0.0, "learning_rate": 0.0005, "weight_decay": 0.0},
+        {"hidden_size": 128, "num_layers": 4, "dropout": 0.2, "learning_rate": 0.0002, "weight_decay": 0.001},
+        {"hidden_size": 256, "num_layers": 2, "dropout": 0.2, "learning_rate": 0.0005, "weight_decay": 0.0001},
+        {"hidden_size": 256, "num_layers": 3, "dropout": 0.1, "learning_rate": 0.0002, "weight_decay": 0.001},
+        {"hidden_size": 256, "num_layers": 4, "dropout": 0.0, "learning_rate": 0.0002, "weight_decay": 0.0},
+        {"hidden_size": 128, "num_layers": 3, "dropout": 0.1, "learning_rate": 0.001, "weight_decay": 0.001},
+        {"hidden_size": 64, "num_layers": 2, "dropout": 0.2, "learning_rate": 0.0005, "weight_decay": 0.001},
+        {"hidden_size": 256, "num_layers": 2, "dropout": 0.0, "learning_rate": 0.001, "weight_decay": 0.0}
+      ]
+    },
+    "tcn": {
+      "dilations": [1, 2, 4, 8, 16],
+      "candidates": [
+        {"channels": 64, "kernel_size": 2, "dropout": 0.0, "learning_rate": 0.001, "weight_decay": 0.0},
+        {"channels": 64, "kernel_size": 3, "dropout": 0.1, "learning_rate": 0.0005, "weight_decay": 0.0001},
+        {"channels": 64, "kernel_size": 3, "dropout": 0.2, "learning_rate": 0.0002, "weight_decay": 0.001},
+        {"channels": 128, "kernel_size": 2, "dropout": 0.1, "learning_rate": 0.001, "weight_decay": 0.0001},
+        {"channels": 128, "kernel_size": 3, "dropout": 0.0, "learning_rate": 0.0005, "weight_decay": 0.0},
+        {"channels": 128, "kernel_size": 3, "dropout": 0.2, "learning_rate": 0.0002, "weight_decay": 0.001},
+        {"channels": 192, "kernel_size": 2, "dropout": 0.2, "learning_rate": 0.0005, "weight_decay": 0.0001},
+        {"channels": 192, "kernel_size": 3, "dropout": 0.1, "learning_rate": 0.0002, "weight_decay": 0.001},
+        {"channels": 192, "kernel_size": 3, "dropout": 0.0, "learning_rate": 0.0002, "weight_decay": 0.0},
+        {"channels": 128, "kernel_size": 2, "dropout": 0.1, "learning_rate": 0.001, "weight_decay": 0.001},
+        {"channels": 64, "kernel_size": 2, "dropout": 0.2, "learning_rate": 0.0005, "weight_decay": 0.001},
+        {"channels": 192, "kernel_size": 2, "dropout": 0.0, "learning_rate": 0.001, "weight_decay": 0.0}
+      ]
+    },
+    "knn": {
+      "block_size": 64,
+      "candidates": [
+        {"n_neighbors": 1, "weights": "uniform", "metric": "euclidean"},
+        {"n_neighbors": 3, "weights": "uniform", "metric": "euclidean"},
+        {"n_neighbors": 5, "weights": "uniform", "metric": "euclidean"},
+        {"n_neighbors": 7, "weights": "uniform", "metric": "euclidean"},
+        {"n_neighbors": 11, "weights": "uniform", "metric": "euclidean"},
+        {"n_neighbors": 3, "weights": "distance", "metric": "euclidean"},
+        {"n_neighbors": 5, "weights": "distance", "metric": "euclidean"},
+        {"n_neighbors": 7, "weights": "distance", "metric": "euclidean"},
+        {"n_neighbors": 11, "weights": "distance", "metric": "euclidean"},
+        {"n_neighbors": 3, "weights": "distance", "metric": "manhattan"},
+        {"n_neighbors": 5, "weights": "distance", "metric": "manhattan"},
+        {"n_neighbors": 7, "weights": "distance", "metric": "manhattan"}
+      ]
+    }
+  },
+  "evaluation": {
+    "bootstrap_repetitions": 2000,
+    "bootstrap_seed": 20260601,
+    "future_perturbation_tolerance": 1e-06,
+    "oof_envelope_quantile": 0.9,
+    "signed_error_definition": "prediction_minus_truth"
+  },
+  "feature_groups": {
+    "reactor_state": ["nuetron flux(%)", "reactor trip", "si signal"],
+    "primary_thermal_hydraulics": ["t-cold(a)", "t-hot(a)", "t-avg(a)", "t-avg(b)", "t-hot(b)", "t-cold(b)", "P-RCS(b)"],
+    "pressurizer": ["PRV open", "P-prz", "L-prz"],
+    "inventory_and_safety_injection": ["charging(a)", "charging(b)", "letdown flow", "a-SI", "b-SI"],
+    "steam_generator_state": ["P-sg(a)", "P-sg(b)", "L-sg(a)", "L-sg(b)"],
+    "steam_and_feedwater_controls": ["a-MSIV", "b-MSIV", "a-MSRV", "b-MSRV", "a-MFW", "a-MDAFW", "a-TDAFW", "a-MS flow", "b-MFW", "b-MDAFW", "b-TDAFW", "b-MS flow"]
+  }
+}
