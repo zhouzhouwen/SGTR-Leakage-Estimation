@@ -31,13 +31,12 @@ The evaluation includes:
 ## Repository structure
 
 ```
-configs/        experiment.json (signals, folds, search space, evaluation), random_forest.json,
-                frozen_configurations.json (configurations of the final refits)
-sgtr_leakage/   package: data, models, kNN, random forest, training, metrics, evaluation
-pipeline/       1_check_models.py               data contract, causality test, short training run
+configs/        configurations (signals, folds, search space, evaluation, final refits)
+sgtr_leakage/   package (data, models, kNN, random forest, training, metrics, evaluation)
+pipeline/       1_check_models.py               checks before training
                 2_train_models.py               nested five-fold selection and refits
-                3_evaluate_cross_validation.py  out-of-fold metrics and bootstrap intervals
-                4_final_evaluation.py           error envelope, signal associations, permutation importance, final test
+                3_evaluate_cross_validation.py  out-of-fold metrics and intervals
+                4_final_evaluation.py           envelope, permutation importance, final test
 analyses/       analyses, tables, and figures of the paper
 ```
 
